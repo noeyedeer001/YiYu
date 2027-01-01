@@ -39,3 +39,30 @@ jobs:
 
       - name: Build renderer & main bundle
         run: npm run build
+
+      - name: Package Windows preview
+        run: npx --no-install electron-builder --win --x64 --dir
+
+      - name: Check the packaged workspace, presentation privacy and restart
+        shell: pwsh
+        run: |
+          try {
+            .\node_modules\electron\dist\electron.exe scripts/smoke.cjs --packed | Out-String
+            if ($LASTEXITCODE -ne 0) { throw "Workspace check failed" }
+            .\node_modules\electron\dist\electron.exe scripts/smoke.cjs --packed --verify | Out-String
+            if ($LASTEXITCODE -ne 0) { throw "Restart check failed" }
+          } finally {
+            if (Test-Path release/smoke/latest.txt) {
+              Get-Content (Join-Path (Get-Content release/smoke/latest.txt) smoke.log)
+            }
+          }
+
+      - name: Save tested Windows preview
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: YiYu-preview-windows-x64
+          path: release/win-unpacked/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 5

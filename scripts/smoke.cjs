@@ -185,6 +185,23 @@ app.once('browser-window-created', (_, win) => {
     await sleep(1700);
     const miniText=await mini.webContents.executeJavaScript('document.body.innerText');
     assert.ok(miniText.includes('一隅') && miniText.includes('暂停') && miniText.includes('测试待办'), miniText);
+    await click('[aria-label="开启投屏隐私模式"]');
+    await until("document.body.innerText.includes('结束隐私模式') && !document.body.innerText.includes('测试待办')");
+    const readMini = () => mini.webContents.executeJavaScript('document.body.innerText');
+    async function checkMini(privacy) {
+      for (let i=0; i<40; ++i) {
+        const label=await readMini();
+        if (label.includes(privacy ? '隐私模式' : '测试待办') && !label.includes(privacy ? '测试待办' : '隐私模式')) return;
+        await sleep(50);
+      }
+      throw Error('Floating timer privacy mismatch: '+await readMini());
+    }
+    await checkMini(true);
+    await capture('privacy');
+    await js("window.dispatchEvent(new KeyboardEvent('keydown',{ctrlKey:true,shiftKey:true,code:'KeyH'}))");
+    await textClick('结束隐私模式，显示工作台');
+    await checkMini(false);
+    log('PASS projection mode, mini-window redaction and task restoration');
     await mini.webContents.capturePage();
     await sleep(400);
     const floatImage=await mini.webContents.capturePage();
