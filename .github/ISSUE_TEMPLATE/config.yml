@@ -1,8 +1,0 @@
-blank_issues_enabled: true
-contact_links:
-  - name: 使用指南与常见问题
-    url: https://github.com/noeyedeer001/YiYu/blob/main/docs/GUIDE.md
-    about: 首次启动、布局自定义、昼夜换景、周报与备份迁移说明
-  - name: 插件开发指南
-    url: https://github.com/noeyedeer001/YiYu/blob/main/PLUGIN-DEVELOPMENT.md
-    about: 了解离线插件规范、window.DeskSill SDK 与 AI Agent 插件工坊
