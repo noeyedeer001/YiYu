@@ -6,9 +6,11 @@
 
 <h3>A quiet corner of your Windows desktop</h3>
 
+Pick one task. Give it 25 minutes. Save a thought as you read.<br>
+At the end of the week, see where your time went.
+
 <p>
-  A local-first focus workbench for Windows<br>
-  bringing immersive timers, tasks, bidirectional Markdown notes, mind maps, and weekly reviews into one calm offline space.
+  <a href="https://github.com/noeyedeer001/YiYu/releases/download/v1.4.0/YiYu-1.4.0-windows-x64.zip"><strong>Download for Windows x64 ↓</strong></a> &nbsp; · &nbsp; <a href="https://noeyedeer001.github.io/YiYu/"><strong>Live demo (Chinese) ↗</strong></a> &nbsp; · &nbsp; <a href="docs/GUIDE.md">Guide (ZH)</a> &nbsp; · &nbsp; <a href="README.md">简体中文</a>
 </p>
 
 <p>
@@ -19,19 +21,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/noeyedeer001/YiYu?label=License&color=475569&style=flat" alt="MIT License"></a>
 </p>
 
-<p>
-  <a href="https://github.com/noeyedeer001/YiYu/releases/download/v1.4.0/YiYu-1.4.0-windows-x64.zip"><strong>Download Windows x64 Portable (v1.4.0)</strong></a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="README.md">简体中文</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="docs/GUIDE.md">User Guide (ZH)</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="PLUGIN-DEVELOPMENT.md">Plugin SDK</a>
-</p>
-
-<p><sub>Free &amp; open source · No account · No tracking · 100% offline</sub></p>
-
-<br>
+<sub>Windows 10 / 11 · Chinese UI · Open source · No account · Core tools work offline</sub>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sill-dark.png">
@@ -43,34 +33,18 @@
 
 </div>
 
-<br>
+[Try the web timer](https://noeyedeer001.github.io/YiYu/) or [explore a sample weekly review](https://noeyedeer001.github.io/YiYu/#review). The demo uses illustrative data and never opens your desktop workspace.
 
-## Highlights
+<details>
+<summary>11-second screenshot tour · Tasks, focus, notes and review</summary>
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Calm, distraction-free focus</strong><br>
-      Enter a full-bleed study window in one click with taskbar progress, tray badges, an always-on-top mini timer, and optional Windows per-app audio DND. Window titles and tray tooltips never expose your task title while screen-sharing.
-    </td>
-    <td width="50%" valign="top">
-      <strong>100% local-first data</strong><br>
-      No account required for the core workflow. Notes are plain <code>.md</code> files, diagrams are readable <code>.json</code>, and session stats live in local SQLite (<code>sql.js</code>). Export a full ZIP backup anytime or sync via Git.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <strong>Customizable desk &amp; day/night scenes</strong><br>
-      Reorder, pair side-by-side, or hide any of the 7 dashboard cards, or pick from <em>Balanced</em>, <em>Focus</em>, and <em>Writing</em> presets. Scenes switch automatically at 07:00 and 19:00 local time (fully customizable).
-    </td>
-    <td width="50%" valign="top">
-      <strong>Zero-dependency open audio &amp; plugins</strong><br>
-      Ships with 6 curated 4K study wallpapers plus 7 ambient loops and 6 soundscapes synthesized deterministically at build time. Extend your desk with sandboxed offline plugins and the built-in AI prompt studio.
-    </td>
-  </tr>
-</table>
+![Planning a task through reviewing the week](docs/assets/tour.gif)
 
-<br>
+</details>
+
+## What YiYu adds
+
+Built on the workbench, editors and plugin system of [DeskSill 1.2.0](https://github.com/mmmmiss/DeskSill/tree/e91baf50637e7614e2cfc307593bb86017b75341), YiYu brings a customizable home desk, scheduled day and night scenes, revised desktop timer controls, locally synthesized audio, guided migration and weekly reviews you can save as Markdown notes.
 
 ## Visual Tour
 
@@ -86,20 +60,10 @@ Pick a task right above the clock and start focusing. Press <kbd>Esc</kbd> anyti
   <img src="docs/assets/sill-mini.png" width="300" alt="YiYu floating mini timer showing 24:57">
 </div>
 
-### Custom Layout & Day/Night Schedule
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Dashboard Layout Editor</strong></p>
-      <a href="docs/assets/sill-layout.png"><img src="docs/assets/sill-layout.png" alt="Layout editor" width="100%"></a>
-    </td>
-    <td width="50%" valign="top">
-      <p align="center"><strong>Automatic Day/Night Scenes</strong></p>
-      <a href="docs/assets/sill-schedule.png"><img src="docs/assets/sill-schedule.png" alt="Day/night scene schedule" width="100%"></a>
-    </td>
-  </tr>
-</table>
+> **Screen sharing in v1.4.0** · Window titles and tray tooltips omit task names. The main view, immersive view and floating timer can still show them. Check what you are sharing and hide the mini window first.
+>
+> **On main, not in the v1.4.0 download** · In the main window, select the crossed-eye icon or press Ctrl + Shift + H to show only the timer and remove task details from mini-window updates. This is a display mode, not a lock.
 
 ### Weekly Review & Knowledge Workspace
 
@@ -122,15 +86,41 @@ Compare your current week fairly against the exact same weekdays last week, and 
   </tr>
 </table>
 
-<br>
+<details>
+<summary>Layout presets, scene scheduling and audio</summary>
+
+### Custom Layout & Day/Night Schedule
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Dashboard Layout Editor</strong></p>
+      <a href="docs/assets/sill-layout.png"><img src="docs/assets/sill-layout.png" alt="Layout editor" width="100%"></a>
+    </td>
+    <td width="50%" valign="top">
+      <p align="center"><strong>Automatic Day/Night Scenes</strong></p>
+      <a href="docs/assets/sill-schedule.png"><img src="docs/assets/sill-schedule.png" alt="Day/night scene schedule" width="100%"></a>
+    </td>
+  </tr>
+</table>
+
+Choose from six 4K study scenes, seven locally synthesized music loops and six ambient sounds.
+
+</details>
+
+### Local data and optional AI tools
+
+Notes are Markdown files, diagrams are JSON and focus records are kept in SQLite. The plugin workshop creates a prompt locally. Copy it into an AI tool of your choice, then review and paste the generated plugin back into YiYu. There is no bundled language model. Connectivity depends on your chosen tool. Keep sensitive content out of prompts.
 
 ## Getting Started
 
 1. **Download**: [YiYu-1.4.0-windows-x64.zip](https://github.com/noeyedeer001/YiYu/releases/download/v1.4.0/YiYu-1.4.0-windows-x64.zip) (~100 MB, portable) and optional [SHA256SUMS.txt](https://github.com/noeyedeer001/YiYu/releases/download/v1.4.0/SHA256SUMS.txt) from [Releases](https://github.com/noeyedeer001/YiYu/releases).
-2. **Extract & launch**: Extract the archive to a writable folder and run `一隅.exe`. This open-source build is unsigned; if Windows SmartScreen prompts, choose **More info → Run anyway**.
+2. **Extract & launch**: Extract the archive to a writable folder and run `一隅.exe`. The download is unsigned. Check its source and SHA-256 digest before use.
 3. **Portable storage**: Workspace files live in `SillData/` and preferences in `SillProfile/` next to the executable. Quit from the system tray before moving or upgrading.
 
 ## Development
+
+[Plugin SDK](PLUGIN-DEVELOPMENT.md) · [Changelog](CHANGELOG.md) · [Demo source](docs/site/index.html)
 
 Built with Electron 34, React 19, TypeScript, Tailwind CSS, Tiptap, React Flow, `sql.js`, and Vitest. Recommended environment: **Windows x64 and Node.js 24**.
 

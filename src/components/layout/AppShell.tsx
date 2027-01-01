@@ -1,7 +1,7 @@
 import React from 'react';
 import './status.css';
 import {
-  Copy, Droplet, Layers, Play, Pause,
+  Copy, Droplet, Layers, Play, Pause, EyeOff,
   Maximize2,
   Minus,
   Moon,
@@ -355,6 +355,11 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               </>
             )}
 
+            <button type="button" title="投屏隐私模式 (Ctrl + Shift + H)" aria-label="开启投屏隐私模式"
+              onClick={() => timer.setPrivacy(true)}
+              className="app-no-drag h-7 w-7 grid place-items-center rounded-lg hover:bg-black/10">
+              <EyeOff size={15} />
+            </button>
             {/* Theme toggle */}
             <button
               type="button"

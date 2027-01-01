@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { timerStatus } from './core/timerStatus';
 import { ToastContainer } from './components/common/Toast';
 import { AppShell } from './components/layout/AppShell';
 import { CommandPalette } from './components/layout/CommandPalette';
@@ -16,7 +17,45 @@ import { useAppStore } from './store/useAppStore';
 import { usePomodoroStore } from './store/usePomodoroStore';
 import { FloatingTimerWindow } from './windows/FloatingTimerWindow';
 
+function SharingScreen() {
+  const timer = usePomodoroStore();
+  const info = timerStatus(timer);
+  return <section aria-label="投屏隐私模式" className="fixed inset-0 grid place-items-center bg-[#141a30] text-white">
+    <div className="absolute inset-x-0 top-0 h-12 flex items-center px-5 app-drag text-sm">
+      一隅　·　投屏隐私模式
+      <button className="ml-auto app-no-drag px-3 py-1" onClick={()=>window.workbenchAPI.system.windowMinimize()}>最小化</button>
+      <button className="app-no-drag px-3 py-1" onClick={()=>window.workbenchAPI.system.windowClose()}>关闭</button>
+    </div>
+    <div className="text-center">
+      <div className="text-indigo-200 tracking-widest">{info.description}</div>
+      <div className="text-8xl my-6 font-light tabular-nums">{info.display}</div>
+      <button autoFocus className="bg-white text-slate-900 px-6 py-3 rounded-full" onClick={timer.toggle}>{info.action}</button>
+      <div className="mt-10 text-sm text-slate-300">主窗口与置顶小窗已隐藏任务内容，计时记录照常保存。</div>
+      <button className="mt-4 underline underline-offset-4" onClick={()=>timer.setPrivacy(false)}>结束隐私模式，显示工作台</button>
+    </div>
+  </section>;
+}
+
 const MainWorkbench: React.FC = () => {
+  const privacy = usePomodoroStore(s=>s.privacy);
+  useEffect(()=>{
+    const protect = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.code==='KeyH' && !e.isComposing) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        // Repeated presses must not accidentally reveal the workspace.
+        usePomodoroStore.getState().setPrivacy(true);
+      } else if (usePomodoroStore.getState().privacy) {
+        e.stopImmediatePropagation();
+        if(e.code==='Space' && !e.repeat) {
+          e.preventDefault();
+          usePomodoroStore.getState().toggle();
+        }
+      }
+    };
+    window.addEventListener('keydown',protect,true);
+    return ()=>window.removeEventListener('keydown',protect,true);
+  },[]);
   const initialized = useAppStore((s) => s.initialized);
   const init = useAppStore((s) => s.init);
   const activeModule = useAppStore((s) => s.activeModule);
@@ -127,11 +166,16 @@ const MainWorkbench: React.FC = () => {
   };
 
   return (
-    <AppShell>
-      {renderView()}
-      <CommandPalette />
-      <ToastContainer />
-    </AppShell>
+    <>
+      <div hidden={privacy} style={privacy ? {display:'none'} : undefined}>
+        <AppShell>
+          {renderView()}
+          <CommandPalette />
+          <ToastContainer />
+        </AppShell>
+      </div>
+      {privacy && <SharingScreen />}
+    </>
   );
 };
 

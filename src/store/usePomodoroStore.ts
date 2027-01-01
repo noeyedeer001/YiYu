@@ -20,6 +20,8 @@ interface PomodoroEngineState extends PomodoroLiveState {
   finishEarlyAndSave: () => Promise<void>;
   skip: () => void;
   startForTodo: (todoId: number, title: string) => void;
+  privacy: boolean;
+  setPrivacy: (enabled: boolean) => void;
   broadcastState: () => void;
 }
 
@@ -57,9 +59,10 @@ export const usePomodoroStore = create<PomodoroEngineState>((set, get) => {
       elapsedSeconds: s.elapsedSeconds,
       totalSeconds: s.totalSeconds,
       completedCycles: s.completedCycles,
-      boundTodoId: s.boundTodoId,
-      boundTodoTitle: s.boundTodoTitle,
-      topic: s.topic,
+      // Redact at the IPC boundary, including snapshots for newly opened mini windows.
+      boundTodoId: s.privacy ? null : s.boundTodoId,
+      boundTodoTitle: s.privacy ? '' : s.boundTodoTitle,
+      topic: s.privacy ? '隐私模式' : s.topic,
     };
     window.workbenchAPI?.system.syncPomodoroState(payload);
   };
@@ -120,7 +123,7 @@ export const usePomodoroStore = create<PomodoroEngineState>((set, get) => {
         ? `本轮专注 ${Math.round(duration / 60)} 分钟，休息一下吧。`
         : '可以开始下一轮专注番茄钟了';
 
-    if (s.settings.notificationEnabled) {
+    if (s.settings.notificationEnabled && !get().privacy) {
       window.workbenchAPI?.system.notify(title, body);
     }
     useAppStore.getState().pushToast(title, 'success');
@@ -366,6 +369,11 @@ export const usePomodoroStore = create<PomodoroEngineState>((set, get) => {
       useAppStore.getState().setActiveModule('pomodoro');
     },
 
+    privacy: false,
+    setPrivacy: (privacy) => {
+      set({privacy});
+      pushLive();
+    },
     broadcastState: () => pushLive(),
   };
 });

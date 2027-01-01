@@ -21,6 +21,22 @@ describe('timer clock', () => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
+  it('redacts the mini timer on entry and on subsequent ticks without changing the session', () => {
+    const sync = vi.fn();
+    Object.assign(window, {workbenchAPI:{system:{syncPomodoroState:sync}}});
+    timer().bindTodo(42, 'test draft');
+    timer().start();
+    timer().setPrivacy(true);
+    const redacted = {boundTodoId:null,boundTodoTitle:'',topic:'隐私模式'};
+    expect(sync).toHaveBeenLastCalledWith(expect.objectContaining(redacted));
+    now = 3000;
+    callback();
+    expect(sync).toHaveBeenLastCalledWith(expect.objectContaining({...redacted,elapsedSeconds:3}));
+    expect(timer().boundTodoTitle).toBe('test draft');
+    timer().setPrivacy(false);
+    expect(sync).toHaveBeenLastCalledWith(expect.objectContaining({boundTodoId:42,boundTodoTitle:'test draft'}));
+    timer().bindTodo(null);
+  });
   it('catches up after a delayed background tick', () => {
     timer().start();
     now = 8604;
